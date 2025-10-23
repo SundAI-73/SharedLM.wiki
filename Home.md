@@ -3,4 +3,3 @@ Welcome to the SharedLM wiki!
 
 ## Developer Resources
 - [Git Workflow Guide](Git-Workflow-Guide) - **Start here!**
-```
