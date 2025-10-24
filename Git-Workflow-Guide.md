@@ -9,9 +9,26 @@
 
 ## Initial Setup (One Time Only)
 ```bash
+# Clone the repository
 git clone <repo-url>
 cd <repo-name>
+
+# Fetch all branches
+git fetch
+
+# View all branches
+git branch -a
+
+# Create your personal branch from main
+git checkout main
 git checkout -b <your-branch-name>  # e.g., gagan, sachin, raghav
+git push -u origin <your-branch-name>
+```
+## If Branches Already Exist Remotely
+```bash
+git checkout -b gagan origin/gagan
+git checkout -b sachin origin/sachin
+git checkout -b raghav origin/raghav
 ```
 
 ---
@@ -21,78 +38,84 @@ git checkout -b <your-branch-name>  # e.g., gagan, sachin, raghav
 ### Start of Day
 ```bash
 git checkout <your-branch>
-git fetch origin
-git merge origin/NWL
-```
 
-### End of Day
-```bash
-git add .
-git commit -m "descriptive message about what you did"
-git push origin <your-branch>
-```
+# Get latest changes from remote
+git fetch
 
+# Pull your own updates
+git pull
+
+# Pull latest nwl changes into your branch (since everyone merges to nwl)
+git pull origin nwl
+```
 ---
 
 ## Creating a Pull Request
 
 ### Before Creating PR
 ```bash
-# 1. Sync with latest NWL
-git fetch origin
-git merge origin/NWL
+# Check status frequently
+git status
 
-# 2. Resolve any conflicts if they appear
+# Get latest nwl changes (IMPORTANT: since everyone merges here)
+git pull origin nwl
 
-# 3. Push your updated branch
-git push origin <your-branch>
+# Add and commit changes
+git add .
+git commit -m "feat: descriptive message about what you did"
 
-# 4. Go to GitHub and create PR: your-branch → NWL
+# Push your updated branch
+git push
+
 ```
 
 ### After Your PR is Merged
 ```bash
-git checkout <your-branch>
-git fetch origin
-git merge origin/NWL
-```
+# Update nwl locally
+git checkout nwl
+git pull
 
+# Update your branch with merged changes
+git checkout <your-branch>
+git pull origin nwl  # Get everyone's merged changes from nwl
+```
 ---
 
 ## Troubleshooting
 
-### "Ahead/Behind" Issues
-This means NWL has changes you don't have:
-```bash
-git fetch origin
-git merge origin/NWL
+Merge Conflicts
 
-# If conflicts appear, resolve them, then:
-git add .
-git commit -m "merged latest from NWL"
-git push origin <your-branch>
-```
+* Git will mark conflicted files
+* Open the files and look for <<<<<<<, =======, >>>>>>>
+* Edit to keep the correct code
+* Remove the conflict markers
+* Save the file
+* Run:
 
-### Merge Conflicts
-1. Git will mark conflicted files
-2. Open the files and look for `<<<<<<<`, `=======`, `>>>>>>>`
-3. Edit to keep the correct code
-4. Remove the conflict markers
-5. Save the file
-6. Run:
 ```bash
 git add <file-name>
 git commit -m "resolved merge conflicts"
-git push origin <your-branch>
+git push
 ```
+### Branch Out of Sync
 
+```bash
+# Get latest from nwl (where everyone's work is)
+git pull origin nwl
+
+# If too many conflicts, stash and reapply
+git stash
+git pull origin nwl
+git stash pop
+
+```
 ---
 
 ## Quick Reference Card
 
 | When | Commands |
 |------|----------|
-| **Start work** | `git checkout <branch>` → `git fetch origin` → `git merge origin/NWL` |
+| **Start work** | `git checkout <branch>` → `git fetch` → `git pull` → `git pull origin nwlL` |
 | **Save work** | `git add .` → `git commit -m "message"` → `git push origin <branch>` |
 | **Before PR** | `git merge origin/NWL` → `git push origin <branch>` → Create PR on GitHub |
 | **After PR merged** | `git fetch origin` → `git merge origin/NWL` |
