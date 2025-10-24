@@ -79,6 +79,20 @@ git pull
 git checkout <your-branch>
 git pull origin nwl  # Get everyone's merged changes from nwl
 ```
+### After merging to main
+
+```bash
+
+For the nwl branch:
+git checkout nwl
+git pull origin main
+git push origin nwl
+
+For the branch:
+git checkout gagan
+git pull origin main
+git push origin gagan
+```
 ---
 
 ## Troubleshooting
