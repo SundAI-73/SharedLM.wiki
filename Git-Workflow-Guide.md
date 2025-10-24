@@ -83,12 +83,12 @@ git pull origin nwl  # Get everyone's merged changes from nwl
 
 ```bash
 
-For the nwl branch:
+#For the nwl branch:
 git checkout nwl
 git pull origin main
 git push origin nwl
 
-For the branch:
+#For the branch:
 git checkout gagan
 git pull origin main
 git push origin gagan
