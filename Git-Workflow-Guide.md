@@ -111,22 +111,60 @@ git stash pop
 ```
 ---
 
-## Quick Reference Card
+## 📋 Quick Reference Card
 
+### Daily Commands
 | When | Commands |
 |------|----------|
-| **Start work** | `git checkout <branch>` → `git fetch` → `git pull` → `git pull origin nwlL` |
-| **Save work** | `git add .` → `git commit -m "message"` → `git push origin <branch>` |
-| **Before PR** | `git merge origin/NWL` → `git push origin <branch>` → Create PR on GitHub |
-| **After PR merged** | `git fetch origin` → `git merge origin/NWL` |
+| **Start work** | `git checkout <branch>` → `git fetch` → `git pull` → `git pull origin nwl` |
+| **Save work** | `git add .` → `git commit -m "message"` → `git push` |
+| **Before PR** | `git pull origin nwl` → `git push` → Create PR |
+| **After PR merged** | `git pull origin nwl` |
+| **Check status** | `git status` → `git log --oneline -5` |
 
+### Commit Convention
+| Prefix | Purpose | Example |
+|--------|---------|---------|
+| `feat:` | New feature | `feat: add user authentication` |
+| `fix:` | Bug fix | `fix: resolve login timeout` |
+| `docs:` | Documentation | `docs: update API guide` |
+| `style:` | Formatting | `style: fix indentation` |
+| `refactor:` | Code restructuring | `refactor: simplify auth logic` |
+| `test:` | Adding tests | `test: add login tests` |
+| `chore:` | Maintenance | `chore: update dependencies` |
+
+### Useful Commands
+| Action | Command | Description |
+|--------|---------|-------------|
+| **View tree** | `git log --graph --oneline -20` | See branch structure |
+| **Check changes** | `git diff origin/nwl` | Compare with nwl |
+| **See commits to push** | `git log origin/HEAD..HEAD --oneline` | What will be pushed |
+| **Undo last commit** | `git reset --soft HEAD~1` | Keep changes |
+| **Discard changes** | `git reset --hard origin/<branch>` | ⚠️ Loses work |
+| **Stash work** | `git stash` → `git stash pop` | Temporary save |
+| **Branch status** | `git branch -vv` | See all branches |
+
+## 🎯 Golden Rules
+
+### ✅ DO's
+- Pull from `nwl` daily
+- Test before pushing
+- Review others' PRs
+- Use commit convention
+- Keep PRs small
+
+### ❌ DON'Ts
+- Push to `main` directly
+- Force push without agreement
+- Merge your own PR
+- Work on `nwl` directly
+- Ignore conflicts
+
+## 🔄 PR Checklist
+- [ ] Pulled latest from `nwl`
+- [ ] Resolved all conflicts
+- [ ] Code tested locally
+- [ ] Clear PR description
+- [ ] Assigned reviewer
 ---
-
-## Important Rules
-
-✅ **Always sync with NWL before starting work**  
-✅ **Always sync with NWL before creating a PR**  
-✅ **Write clear commit messages**  
-✅ **Test your code before pushing**  
-❌ **Never push directly to main**  
-❌ **Never force push** (`git push -f`)
+*Remember: `nwl` = team's work, always stay synced with it!*
